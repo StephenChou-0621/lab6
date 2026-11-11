@@ -1,0 +1,9 @@
+# course slides / vendor manuals (not our work)
+*.pdf
+
+# local editor settings
+/.vscode/
+
+# build output
+build/
+mx.scratch

@@ -1,0 +1,40 @@
+Lab6 Demo
+=========
+
+[看輸出]  VS Code -> Serial Monitor -> COM5, 115200 -> Start Monitoring -> 按板子黑色 RESET
+
+------------------------------------------------------------
+Part 1   (燒 lab6_adc)
+------------------------------------------------------------
+0. File -> Open Folder -> lab6_adc，按 F7
+   燒錄（Terminal）:
+   & "$env:LOCALAPPDATA\stm32cube\bundles\programmer\2.23.0\bin\STM32_Programmer_CLI.exe" -c port=SWD -w build\Debug\lab6_adc.elf -v -rst
+1. 開 Serial Monitor，按 RESET
+2. 每秒印一行溫度，tick 每次 +1000 ms
+3. 手按晶片 -> 溫度上升
+4. 跟 TA 說：80M / 8000 / 10000 = 1 Hz
+             TIM1 -> 觸發 ADC -> 中斷 -> queue -> task -> UART
+
+------------------------------------------------------------
+Part 2   (燒 lab6_dma)
+------------------------------------------------------------
+0. File -> Open Folder -> lab6_dma，按 F7
+   燒錄（Terminal）:
+   & "$env:LOCALAPPDATA\stm32cube\bundles\programmer\2.23.0\bin\STM32_Programmer_CLI.exe" -c port=SWD -w build\Debug\lab6_dma.elf -v -rst
+1. 開 Serial Monitor，按 RESET
+2. 每 6.4 s 印一次：TOP half -> BOTTOM half -> TOP half ...
+3. 跟 TA 說：80M / 4000 / 1000 = 20 Hz，128 筆 / 20 Hz = 6.4 s
+4. 打開 lab6_dma/Core/Src/main.c，指 [TODO] 的地方
+
+------------------------------------------------------------
+Option   (燒 lab6_mic)
+------------------------------------------------------------
+0. File -> Open Folder -> lab6_mic，按 F7
+   燒錄（Terminal）:
+   & "$env:LOCALAPPDATA\stm32cube\bundles\programmer\2.23.0\bin\STM32_Programmer_CLI.exe" -c port=SWD -w build\Debug\lab6_mic.elf -v -rst
+1. 接線：LA A0 -> D2，A1 -> D3，GND -> GND
+2. 按 RESET
+3. LA 取樣 10 kHz，按錄製
+4. 看到 A0、A1 兩個方波，A1 比 A0 晚 128 ms
+5. 截圖
+6. 跟 TA 說：取樣頻率 = 2048 / 0.128 s = 16 kHz
